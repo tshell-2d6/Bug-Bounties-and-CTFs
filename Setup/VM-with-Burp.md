@@ -24,8 +24,9 @@ Click on the *CA CERTIFICATE* text in the to right right and save the file onto 
 
 4. When reopend, reverify that Intercept is on within Burp, and search in Firefox for *https://www.google.com*. Check within Burp after searching we should start to see individual requests come in. Here is an example of what it looks like in Burp under the HTTP history tab:
 
-![Firefox-Cert-Manager](./Photos/) 
+![Firefox-Cert-Manager](./Photos/GET-Requests.png) 
 
+We can also investigate the details of these GET requests that look like the one below: 
 ```
 GET / HTTP/1.1
 Host: www.google.com
@@ -42,6 +43,7 @@ Priority: u=0, i
 Te: trailers
 Connection: keep-alive
 ```
+As opposed to GETs, we also can receive POST requests like this one: 
 ```
 POST /submit/firfox-desktop/quick-suggest/1/<unique telemetry document UUID> HTTP/1.1
 Host: incoming.telemetry.mozilla.org
