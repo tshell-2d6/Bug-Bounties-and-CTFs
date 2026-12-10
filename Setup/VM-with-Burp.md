@@ -2,6 +2,29 @@ For this setup to practice traffic capture and modification, Kali is the choice 
 edition of Burpsuite will be used to capture the packets, and our proxy. 
 
 ## Burpsuite Configuration
+Once the Kali VM is setup, let's get into Burpsuite. Once confirmed that we want to use the community edition, it will bring us to a project page if a saved project if already saved on the system. Since there isn't a saved project, we just click on next, and then on *Start Burp*. 
+
+![Burp-Interface](./Photos/burp-intercept-page.png)
+
+Once the interface comes up, we can configure the proxy. We can either click on the open browser button in the top right, as Burp has a configuration to work automatically with some browser. You can also configure your chosen browser to work with Burp. For this, I chose Firefox. To configure Burp into Firefox follow the following steps: 
+
+1. Open firefox and go into the browser settings under **Settings > Privacy > Advanced Settings > Proxy Settings > Configure Proxy**
+2. Choose the option *Manual proxy configuration* and enter the localhost IP address (127.0.0.1) over port 8080, and check the box that says *Also use this proxy for HTTPS*.
+
+ ![Mozilla-Firefox-Proxy](./Photos/proxy-config.png) 
+
+3. Next, we need to install Burp's Certificate Authority *(CA)* into Firefoxso that Burp can read Firefox's HTTPS encrypted traffic. After the proxy is set, Burp is running, and intercepting is on, open a new tab in Firefox and type in the link *http://burp/* and the following image should show:
+
+![Burp-cert](./Photos/localhost-cert-file-download.png) 
+
+Click on the *CA CERTIFICATE* text in the to right right and save the file onto the VM. 
+- Once saved, go back to the settings under **Settings > Privacy > Advanced Settings > Certificates> Manage Certificates**. Click on *Import* and add the Certificate file that was downloaded. Click done and restart Firefox.
+
+![Firefox-Cert-Manager](./Photos/firefox-cert-manager.png) 
+
+4. When reopend, reverify that Intercept is on within Burp, and search in Firefox for *https://www.google.com*. Check within Burp after searching we should start to see individual requests come in. Here is an example of what it looks like in Burp under the HTTP history tab:
+
+![Firefox-Cert-Manager](./Photos/) 
 
 ```
 GET / HTTP/1.1
